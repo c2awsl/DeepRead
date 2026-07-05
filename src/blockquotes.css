@@ -1,0 +1,46 @@
+/* ====== Blockquotes ====== */
+/* Clean left-accent border, comfortable padding, nested support */
+
+.markdown-rendered blockquote {
+  padding: 0.6em 0 0.6em 1.2em;
+  margin: 1.2em 0;
+  border-left: var(--blockquote-border-width, 4px) solid var(--blockquote-border);
+  color: var(--blockquote-text);
+  background: var(--blockquote-bg);
+  border-radius: 0 var(--blockquote-border-radius, 4px) var(--blockquote-border-radius, 4px) 0;
+}
+
+.markdown-rendered blockquote p {
+  margin: 0.4em 0;
+}
+
+.markdown-rendered blockquote p:first-child {
+  margin-top: 0;
+}
+
+.markdown-rendered blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* Nested blockquotes: darker border */
+.markdown-rendered blockquote blockquote {
+  margin: 0.4em 0;
+  border-left-width: calc(var(--blockquote-border-width, 4px) * 0.8);
+  opacity: 0.9;
+}
+
+.markdown-rendered blockquote blockquote blockquote {
+  opacity: 0.8;
+}
+
+/* Blockquote with callout-like appearance */
+.markdown-rendered blockquote.has-bg {
+  background: var(--bg-secondary);
+  padding: 0.8em 1.2em;
+}
+
+/* Live Preview */
+.HyperMD-quote {
+  border-left: var(--blockquote-border-width, 4px) solid var(--blockquote-border);
+  padding-left: 1.2em !important;
+}

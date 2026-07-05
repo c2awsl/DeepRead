@@ -1,0 +1,82 @@
+/* ====== Callouts ====== */
+/* Obsidian callout blocks with soft backgrounds and subtle icon integration */
+
+.callout {
+  border: none;
+  border-left: 4px solid var(--callout-default-border);
+  background: var(--callout-default-bg);
+  border-radius: 8px;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+
+.callout .callout-title {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1em;
+  gap: 0.5em;
+  padding: 0;
+  margin-bottom: 0.4em;
+}
+
+.callout .callout-content {
+  padding: 0;
+}
+
+.callout .callout-content p {
+  margin: 0.3em 0;
+}
+
+/* Callout type-specific styling */
+.callout[data-callout="info"] {
+  border-left-color: var(--callout-info-border);
+  background: var(--callout-info-bg);
+}
+
+.callout[data-callout="tip"],
+.callout[data-callout="hint"],
+.callout[data-callout="important"] {
+  border-left-color: var(--callout-tip-border);
+  background: var(--callout-tip-bg);
+}
+
+.callout[data-callout="warning"],
+.callout[data-callout="caution"],
+.callout[data-callout="attention"] {
+  border-left-color: var(--callout-warning-border);
+  background: var(--callout-warning-bg);
+}
+
+.callout[data-callout="danger"],
+.callout[data-callout="error"],
+.callout[data-callout="bug"] {
+  border-left-color: var(--callout-danger-border);
+  background: var(--callout-danger-bg);
+}
+
+.callout[data-callout="success"],
+.callout[data-callout="check"],
+.callout[data-callout="done"] {
+  border-left-color: var(--callout-tip-border);
+  background: var(--callout-tip-bg);
+}
+
+.callout[data-callout="quote"],
+.callout[data-callout="cite"] {
+  border-left-color: var(--callout-default-border);
+  background: var(--callout-default-bg);
+}
+
+/* Collapsible callouts */
+.callout.is-collapsible .callout-fold {
+  opacity: 0.5;
+  transition: opacity 0.15s;
+}
+.callout.is-collapsible .callout-fold:hover {
+  opacity: 1;
+}
+
+/* Callout title icon */
+.callout-icon {
+  align-self: center;
+}

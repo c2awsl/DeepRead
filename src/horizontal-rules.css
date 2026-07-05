@@ -1,0 +1,35 @@
+/* ====== Horizontal Rules ====== */
+/* Multi-style support: solid, dashed, dotted, double, gradient */
+
+.markdown-rendered hr {
+  border: none;
+  height: var(--hr-height, 2px);
+  background: var(--hr-color);
+  margin: 1.8em 0;
+  border-radius: 2px;
+}
+
+/* Style variants (via body class toggles) */
+body.deepread-hr-dashed .markdown-rendered hr {
+  background: transparent;
+  border-top: var(--hr-height, 2px) dashed var(--hr-color);
+}
+
+body.deepread-hr-dotted .markdown-rendered hr {
+  background: transparent;
+  border-top: var(--hr-height, 2px) dotted var(--hr-color);
+}
+
+body.deepread-hr-gradient .markdown-rendered hr {
+  background: linear-gradient(90deg, transparent, var(--hr-color), transparent);
+}
+
+body.deepread-hr-thick .markdown-rendered hr {
+  height: 4px;
+}
+
+/* HR in Live Preview */
+.cm-hr {
+  color: var(--hr-color) !important;
+  border-bottom: 2px solid var(--hr-color);
+}

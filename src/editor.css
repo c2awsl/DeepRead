@@ -1,0 +1,181 @@
+/* ====== Editor & Live Preview ====== */
+
+/* ---------- Cursor ---------- */
+.cm-cursorLayer .cm-cursor {
+  border-left-color: var(--text-accent);
+  border-left-width: 2px;
+}
+
+.cm-fat-cursor .cm-cursor {
+  background: var(--text-accent);
+  opacity: 0.4;
+}
+
+/* ---------- Selection ---------- */
+.cm-selectionBackground,
+.cm-content ::selection {
+  background: var(--text-selection) !important;
+}
+
+/* ---------- Active line ---------- */
+.cm-active {
+  background: transparent !important;
+}
+
+.cm-active.cm-line {
+  background: rgba(128,128,128,0.04);
+  border-radius: 2px;
+}
+
+/* ---------- Line numbers ---------- */
+.cm-gutters {
+  background: var(--bg-primary);
+  border-right: 1px solid var(--border-primary);
+  color: var(--text-faint);
+}
+
+.cm-lineNumbers .cm-gutterElement {
+  color: var(--text-faint);
+  font-size: 0.8em;
+  padding: 0 0.6em;
+}
+
+.cm-activeLineGutter {
+  background: var(--bg-secondary);
+  color: var(--text-muted);
+}
+
+/* ---------- Fold markers ---------- */
+.cm-foldPlaceholder {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-primary);
+  border-radius: 4px;
+  color: var(--text-muted);
+}
+
+/* ---------- Search highlights ---------- */
+.cm-s-obsidian .cm-searching {
+  background: var(--text-highlight-bg);
+  border-radius: 2px;
+  padding: 0 2px;
+}
+
+.cm-s-obsidian .cm-searchMatch {
+  background: var(--text-highlight-bg);
+  border: 1px solid var(--text-accent);
+}
+
+.cm-s-obsidian .cm-searchMatch.cm-searchMatch-selected {
+  background: var(--text-accent);
+  color: var(--text-on-accent) !important;
+}
+
+/* ---------- Focus mode (dim non-focused lines) ---------- */
+body.deepread-focus-mode .cm-content {
+  --focus-dim-opacity: 0.4;
+}
+
+body.deepread-focus-mode .cm-line:not(.cm-active) {
+  opacity: var(--focus-dim-opacity);
+  transition: opacity 0.3s ease;
+}
+
+body.deepread-focus-mode .cm-active {
+  opacity: 1;
+}
+
+body.deepread-focus-mode .markdown-reading-view .markdown-preview-section > *:not(.cm-active) {
+  opacity: var(--focus-dim-opacity);
+  transition: opacity 0.3s ease;
+}
+
+/* ---------- Embed suggestion popover ---------- */
+.suggestion-container {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-primary);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+}
+
+.suggestion-highlight {
+  color: var(--text-accent);
+}
+
+/* ---------- Properties editor ---------- */
+.metadata-input-wrapper {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+  border-radius: 4px;
+}
+
+.metadata-input-wrapper:focus-within {
+  border-color: var(--text-accent);
+}
+
+/* ---------- Source mode ---------- */
+.markdown-source-view {
+  background: var(--bg-primary);
+}
+
+.markdown-source-view .cm-scroller {
+  font-family: var(--font-default);
+}
+
+/* ---------- Embedded editor titles ---------- */
+.inline-title {
+  font-family: var(--font-heading);
+  font-size: 2em;
+  font-weight: 700;
+  color: var(--text-accent);
+  line-height: 1.3;
+  margin-bottom: 0.5em;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- Reading view ---------- */
+.markdown-preview-view {
+  background: var(--bg-primary);
+}
+
+/* Section for list guides in reading view */
+.markdown-preview-view .list-bullet {
+  color: var(--text-accent);
+}
+
+.markdown-preview-view .list-bullet::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-accent);
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+/* ---------- Footnotes ---------- */
+.footnote-ref {
+  font-size: 0.8em;
+  vertical-align: super;
+  line-height: 1;
+}
+
+.footnote-backref {
+  color: var(--text-muted);
+  font-size: 0.8em;
+  text-decoration: none;
+}
+
+.footnote-backref:hover {
+  color: var(--text-accent);
+}
+
+/* ---------- Math ---------- */
+.math.math-block {
+  margin: 1em 0;
+  overflow-x: auto;
+}
+
+.math.math-inline {
+  font-size: 1.05em;
+}

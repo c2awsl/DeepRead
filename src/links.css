@@ -1,0 +1,55 @@
+/* ====== Links ====== */
+
+/* Internal links */
+.internal-link, .cm-hmd-internal-link {
+  color: var(--link-color);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.internal-link:hover, .cm-hmd-internal-link:hover {
+  color: var(--link-color-hover);
+  border-bottom-color: var(--link-color-hover);
+}
+
+/* External links */
+.external-link, .cm-url {
+  color: var(--link-external-color);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--link-external-color);
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.external-link:hover, .cm-url:hover {
+  color: var(--link-color-hover);
+  border-bottom-style: solid;
+}
+
+/* Unresolved links (broken/internal not found) */
+.internal-link.is-unresolved,
+.cm-hmd-internal-link.is-unresolved {
+  color: var(--link-unresolved-color) !important;
+  opacity: var(--link-unresolved-opacity);
+  border-bottom: 1px dashed currentColor;
+}
+
+.unresolved-ink {
+  color: var(--link-unresolved-color);
+  opacity: var(--link-unresolved-opacity);
+}
+
+/* Link underline toggle via Style Settings */
+body.deepread-link-underline .internal-link,
+body.deepread-link-underline .external-link {
+  border-bottom-width: 1px;
+  border-bottom-style: solid;
+}
+
+body.deepread-link-underline .internal-link {
+  border-bottom-color: var(--link-color);
+}
+
+body.deepread-link-underline .external-link {
+  border-bottom-color: var(--link-external-color);
+}

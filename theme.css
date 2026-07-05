@@ -1,0 +1,481 @@
+/* ====== DeepRead v0.2.0 ====== */
+/* Modular theme for Obsidian — immersive reading experience */
+
+@import url("src/variables.css");
+@import url("src/typography.css");
+@import url("src/headings.css");
+@import url("src/tables.css");
+@import url("src/code.css");
+@import url("src/blockquotes.css");
+@import url("src/callouts.css");
+@import url("src/lists.css");
+@import url("src/tags.css");
+@import url("src/links.css");
+@import url("src/images.css");
+@import url("src/horizontal-rules.css");
+@import url("src/ui.css");
+@import url("src/editor.css");
+@import url("src/mobile.css");
+
+/* ====== Misc. Helpers ====== */
+
+/* Transitions for smoother theme switching */
+* {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+/* Focus/active outline for keyboard navigation */
+:focus-visible {
+  outline: 2px solid var(--text-accent);
+  outline-offset: 2px;
+}
+
+/* Print-friendly */
+@media print {
+  .workspace-ribbon,
+  .sidebar,
+  .status-bar,
+  .view-actions {
+    display: none !important;
+  }
+  .markdown-reading-view {
+    max-width: 100%;
+    padding: 0;
+  }
+}
+
+/* ====== Style Settings ====== */
+/* @settings
+
+name: DeepRead
+id: deepread
+settings:
+  -
+    id: color-scheme-section
+    title: 配色方案
+    type: heading
+    level: 1
+    collapsed: false
+  -
+    id: color-scheme
+    title: 主配色
+    type: class-select
+    allowEmpty: false
+    default: ''
+    options:
+      - label: Default (晨曦纸本)
+        value: ''
+      - label: Sepia (暖黄古卷)
+        value: deepread-sepia
+      - label: Nord Light (北欧冷白)
+        value: deepread-nord-light
+      - label: Paper (极简中性)
+        value: deepread-paper
+      - label: Twilight (暮间墨水)
+        value: theme-dark
+      - label: Nord (北欧暗蓝)
+        value: theme-dark deepread-nord
+      - label: Dracula (德古拉紫)
+        value: theme-dark deepread-dracula
+      - label: Tokyo Night (东京之夜)
+        value: theme-dark deepread-tokyo
+      - label: Mocha (猫猫摩卡)
+        value: theme-dark deepread-mocha
+  -
+    id: typography-section
+    title: 排版与字体
+    type: heading
+    level: 1
+    collapsed: false
+  -
+    id: base-font-size
+    title: 正文字号 (px)
+    type: variable-number
+    default: 17
+    format: px
+    variable: base-font-size
+    min: 13
+    max: 24
+    step: 0.5
+  -
+    id: line-height
+    title: 行高
+    type: variable-number
+    default: 1.75
+    format: px
+    variable: line-height
+    min: 1.3
+    max: 2.5
+    step: 0.05
+  -
+    id: paragraph-spacing
+    title: 段落间距 (em)
+    type: variable-number
+    default: 1.2
+    format: em
+    variable: paragraph-spacing
+    min: 0
+    max: 2.5
+    step: 0.1
+  -
+    id: content-width
+    title: 阅读区最大宽度 (px)
+    type: variable-number
+    default: 760
+    format: px
+    variable: content-width
+    min: 500
+    max: 1200
+    step: 10
+  -
+    id: code-font-size
+    title: 代码字号 (em)
+    type: variable-number
+    default: 0.88
+    format: em
+    variable: code-font-size
+    min: 0.7
+    max: 1.2
+    step: 0.02
+  -
+    id: code-line-height
+    title: 代码行高
+    type: variable-number
+    default: 1.65
+    format: none
+    variable: code-line-height
+    min: 1.2
+    max: 2.2
+    step: 0.05
+  -
+    id: headings-section
+    title: 标题
+    type: heading
+    level: 1
+    collapsed: true
+  -
+    id: h1-size
+    title: H1 字号 (em)
+    type: variable-number
+    default: 2.2
+    format: em
+    variable: h1-size
+    min: 1.4
+    max: 3.5
+    step: 0.1
+  -
+    id: h2-size
+    title: H2 字号 (em)
+    type: variable-number
+    default: 1.7
+    format: em
+    variable: h2-size
+    min: 1.2
+    max: 2.8
+    step: 0.1
+  -
+    id: h3-size
+    title: H3 字号 (em)
+    type: variable-number
+    default: 1.35
+    format: em
+    variable: h3-size
+    min: 1.0
+    max: 2.2
+    step: 0.1
+  -
+    id: h4-size
+    title: H4 字号 (em)
+    type: variable-number
+    default: 1.1
+    format: em
+    variable: h4-size
+    min: 0.9
+    max: 1.8
+    step: 0.1
+  -
+    id: h5-size
+    title: H5 字号 (em)
+    type: variable-number
+    default: 0.95
+    format: em
+    variable: h5-size
+    min: 0.8
+    max: 1.5
+    step: 0.05
+  -
+    id: h6-size
+    title: H6 字号 (em)
+    type: variable-number
+    default: 0.85
+    format: em
+    variable: h6-size
+    min: 0.7
+    max: 1.2
+    step: 0.05
+  -
+    id: tables-section
+    title: 表格
+    type: heading
+    level: 1
+    collapsed: true
+  -
+    id: table-header-font-size
+    title: 表头/首列字号 (em)
+    type: variable-number
+    default: 1.08
+    format: em
+    variable: table-header-font-size
+    min: 0.8
+    max: 1.3
+    step: 0.02
+  -
+    id: table-font-size
+    title: 表格字号 (em)
+    type: variable-number
+    default: 0.95
+    format: em
+    variable: table-font-size
+    min: 0.75
+    max: 1.2
+    step: 0.02
+  -
+    id: table-border-radius
+    title: 表格圆角 (px)
+    type: variable-number
+    default: 8
+    format: px
+    variable: table-border-radius
+    min: 0
+    max: 16
+    step: 1
+  -
+    id: code-section
+    title: 代码
+    type: heading
+    level: 1
+    collapsed: true
+  -
+    id: code-border-radius
+    title: 代码块圆角 (px)
+    type: variable-number
+    default: 8
+    format: px
+    variable: code-border-radius
+    min: 0
+    max: 16
+    step: 1
+  -
+    id: code-wrap
+    title: 代码块横向滚动
+    type: class-toggle
+    default: false
+    addCommand: true
+    class: deepread-code-scroll
+    description: 开启后代码块可横向滚动，关闭则自动换行
+  -
+    id: blockquote-section
+    title: 引用块
+    type: heading
+    level: 1
+    collapsed: true
+  -
+    id: blockquote-border-width
+    title: 引用块左侧边框宽度 (px)
+    type: variable-number
+    default: 4
+    format: px
+    variable: blockquote-border-width
+    min: 2
+    max: 10
+    step: 1
+  -
+    id: blockquote-border-radius
+    title: 引用块圆角 (px)
+    type: variable-number
+    default: 4
+    format: px
+    variable: blockquote-border-radius
+    min: 0
+    max: 12
+    step: 1
+  -
+    id: lists-section
+    title: 列表与待办
+    type: heading
+    level: 1
+    collapsed: true
+  -
+    id: checkbox-color
+    title: 待办框颜色
+    type: variable-color
+    default: '#C8663A'
+    variable: checkbox-color
+  -
+    id: checkbox-size
+    title: 待办框尺寸 (em)
+    type: variable-number
+    default: 1.1
+    format: em
+    variable: checkbox-size
+    min: 0.8
+    max: 1.6
+    step: 0.05
+  -
+    id: checkbox-border-radius
+    title: 待办框圆角 (px)
+    type: variable-number
+    default: 4
+    format: px
+    variable: checkbox-border-radius
+    min: 2
+    max: 20
+    step: 1
+  -
+    id: round-checkbox
+    title: 圆形待办框
+    type: class-toggle
+    default: false
+    class: deepread-round-checkbox
+    description: 将待办框改为圆形
+  -
+    id: list-guides
+    title: 嵌套列表引导线
+    type: class-toggle
+    default: false
+    addCommand: true
+    class: deepread-list-guides
+    description: 为嵌套列表添加垂直虚线引导
+  -
+    id: tags-section
+    title: 标签
+    type: heading
+    level: 1
+    collapsed: true
+  -
+    id: tag-font-size
+    title: 标签字号 (em)
+    type: variable-number
+    default: 0.82
+    format: em
+    variable: tag-font-size
+    min: 0.7
+    max: 1.1
+    step: 0.02
+  -
+    id: tag-border-radius
+    title: 标签圆角 (px)
+    type: variable-number
+    default: 20
+    format: px
+    variable: tag-border-radius
+    min: 4
+    max: 30
+    step: 1
+  -
+    id: tag-border
+    title: 标签边框模式
+    type: class-toggle
+    default: false
+    class: deepread-tag-border
+    description: 标签改为无填充、仅显示边框
+  -
+    id: links-section
+    title: 链接
+    type: heading
+    level: 1
+    collapsed: true
+  -
+    id: link-underline
+    title: 链接始终显示下划线
+    type: class-toggle
+    default: false
+    class: deepread-link-underline
+    description: 所有链接保留下划线
+  -
+    id: images-section
+    title: 图片
+    type: heading
+    level: 1
+    collapsed: true
+  -
+    id: image-border-radius
+    title: 图片圆角 (px)
+    type: variable-number
+    default: 6
+    format: px
+    variable: image-border-radius
+    min: 0
+    max: 20
+    step: 1
+  -
+    id: horizontal-rules-section
+    title: 分割线
+    type: heading
+    level: 1
+    collapsed: true
+  -
+    id: hr-height
+    title: 分割线粗细 (px)
+    type: variable-number
+    default: 2
+    format: px
+    variable: hr-height
+    min: 1
+    max: 8
+    step: 1
+  -
+    id: hr-style
+    title: 分割线样式
+    type: class-select
+    allowEmpty: false
+    default: ''
+    options:
+      - label: 实线
+        value: ''
+      - label: 虚线
+        value: deepread-hr-dashed
+      - label: 点线
+        value: deepread-hr-dotted
+      - label: 渐变色
+        value: deepread-hr-gradient
+      - label: 加粗
+        value: deepread-hr-thick
+  -
+    id: ui-section
+    title: UI 界面
+    type: heading
+    level: 1
+    collapsed: true
+  -
+    id: scrollbar-width
+    title: 滚动条宽度 (px)
+    type: variable-number
+    default: 8
+    format: px
+    variable: scrollbar-width
+    min: 3
+    max: 16
+    step: 1
+  -
+    id: thin-scrollbar
+    title: 超细滚动条
+    type: class-toggle
+    default: false
+    class: deepread-thin-scrollbar
+    description: 滚动条宽度缩减为 5px
+  -
+    id: editor-section
+    title: 编辑器
+    type: heading
+    level: 1
+    collapsed: true
+  -
+    id: focus-mode
+    title: 专注模式
+    type: class-toggle
+    default: false
+    addCommand: true
+    class: deepread-focus-mode
+    description: 仅高亮当前行/段落，其余内容淡化
+*/

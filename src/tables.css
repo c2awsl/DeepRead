@@ -1,0 +1,75 @@
+/* ====== Tables ====== */
+/* Full-width, header+first-column distinction, zebra data rows */
+
+.markdown-rendered table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: var(--table-border-radius, 8px);
+  overflow: hidden;
+  margin: 1.2em 0;
+  font-size: var(--table-font-size, 0.95em);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+/* Header row: deeper background + distinct font */
+.markdown-rendered thead th {
+  background: var(--table-header-bg) !important;
+  color: var(--table-header-text);
+  font-weight: 700;
+  font-size: var(--table-header-font-size, 1.08em);
+  letter-spacing: 0.03em;
+  padding: 0.7em 1em;
+  border-bottom: 2px solid var(--table-border);
+  text-align: left;
+}
+
+/* First column: same as header styling */
+.markdown-rendered tbody td:first-child {
+  background: var(--table-header-bg) !important;
+  color: var(--table-header-text);
+  font-weight: 700;
+  font-size: var(--table-header-font-size, 1.08em);
+  letter-spacing: 0.03em;
+}
+
+.markdown-rendered tbody td:first-child a,
+.markdown-rendered tbody td:first-child strong,
+.markdown-rendered tbody td:first-child em {
+  color: var(--table-header-text);
+}
+
+/* Regular cells */
+.markdown-rendered td, .markdown-rendered th {
+  padding: 0.6em 1em;
+  border: 1px solid var(--table-border);
+}
+
+/* Zebra striping for data rows (skip first column which has header bg) */
+.markdown-rendered tbody tr:nth-child(odd) td:not(:first-child) {
+  background: var(--table-stripe-odd);
+}
+.markdown-rendered tbody tr:nth-child(even) td:not(:first-child) {
+  background: var(--table-stripe-even);
+}
+
+/* Hover effect for rows */
+.markdown-rendered tbody tr:hover td {
+  filter: brightness(0.97);
+}
+
+/* Table wrapper for responsive horizontal scroll */
+.markdown-rendering .table-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Live Preview table styles */
+.HyperMD-table-row {
+  line-height: 1.5;
+}
+.HyperMD-table-row .cm-hmd-table-sep {
+  color: var(--table-border);
+}
+.HyperMD-table-row-0 {
+  font-weight: 700;
+}

@@ -1,0 +1,39 @@
+/* ====== Tags: Colorful Rounded Pills ====== */
+
+a.tag, .cm-hashtag {
+  display: inline-block;
+  padding: 0.1em 0.7em;
+  border-radius: var(--tag-border-radius, 20px);
+  font-size: var(--tag-font-size, 0.82em);
+  font-weight: 500;
+  text-decoration: none !important;
+  margin: 0.1em 0.2em;
+  line-height: 1.6;
+  color: var(--text-normal) !important;
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+
+a.tag:hover, .cm-hashtag:hover {
+  filter: brightness(0.92);
+  transform: translateY(-1px);
+}
+
+/* Auto-cycling tag colors */
+a.tag:nth-child(4n+1), .cm-hashtag:nth-child(4n+1) { background: var(--tag-color-1); }
+a.tag:nth-child(4n+2), .cm-hashtag:nth-child(4n+2) { background: var(--tag-color-2); }
+a.tag:nth-child(4n+3), .cm-hashtag:nth-child(4n+3) { background: var(--tag-color-3); }
+a.tag:nth-child(4n+4), .cm-hashtag:nth-child(4n+4) { background: var(--tag-color-4); }
+
+/* Tag with border instead of bg (alternative via Style Settings) */
+body.deepread-tag-border a.tag,
+body.deepread-tag-border .cm-hashtag {
+  background: transparent !important;
+  border-color: var(--text-muted);
+}
+
+/* Nested tags within headings preserve color */
+h1 a.tag, h2 a.tag, h3 a.tag {
+  font-size: 0.6em;
+  vertical-align: middle;
+}

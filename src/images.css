@@ -1,0 +1,69 @@
+/* ====== Images & Embeds ====== */
+
+.markdown-rendered img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--image-border-radius, 6px);
+  margin: 1.2em auto;
+  display: block;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.markdown-rendered img:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+}
+
+/* Obsidian image adjustments (left/center/right) */
+.markdown-rendered img[alt$="left"],
+.markdown-rendered img[alt$="l"] {
+  float: left;
+  margin-right: 1em;
+  margin-top: 0.4em;
+}
+
+.markdown-rendered img[alt$="right"],
+.markdown-rendered img[alt$="r"] {
+  float: right;
+  margin-left: 1em;
+  margin-top: 0.4em;
+}
+
+/* Embedded notes (transclusions) */
+.markdown-embed {
+  border-left: 3px solid var(--border-primary);
+  border-radius: 6px;
+  padding: 0.6em 1em;
+  margin: 1em 0;
+  background: var(--bg-secondary);
+}
+
+.markdown-embed .markdown-embed-title {
+  font-family: var(--font-heading);
+  font-size: 0.9em;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 0.4em;
+}
+
+.markdown-embed .markdown-embed-link {
+  color: var(--text-muted);
+  opacity: 0.6;
+  transition: opacity 0.15s;
+}
+
+.markdown-embed .markdown-embed-link:hover {
+  opacity: 1;
+}
+
+/* Embedded search results */
+.search-result-file-matched-text {
+  background: var(--text-highlight-bg);
+  border-radius: 2px;
+}
+
+/* PDF embeds */
+.pdf-embed {
+  border-radius: 8px;
+  border: 1px solid var(--border-primary);
+}

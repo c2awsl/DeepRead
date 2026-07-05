@@ -1,0 +1,96 @@
+/* ====== Typography & Spacing ====== */
+/* Anti-fatigue design: warm bg, optimal line length, generous rhythm */
+
+:root {
+  --font-default: 'Charter', 'Noto Serif SC', 'Source Han Serif SC', 'STSong', Georgia, 'Times New Roman', serif;
+  --font-heading: 'Inter', 'Noto Sans SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-monospace: 'JetBrains Mono', 'Fira Code', 'Iosevka', 'Cascadia Code', 'Sarasa Mono SC', 'Source Han Mono SC', monospace;
+  --font-ui: -apple-system, BlinkMacSystemFont, 'Inter', 'Noto Sans SC', 'Segoe UI', sans-serif;
+
+  font-family: var(--font-default);
+  font-size: var(--base-font-size, 17px);
+  line-height: var(--line-height, 1.75);
+  --content-width: min(760px, 90vw);
+  --paragraph-spacing: 1.2em;
+}
+
+body {
+  font-family: var(--font-default);
+  font-size: var(--base-font-size, 17px);
+  line-height: var(--line-height, 1.75);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Reading content width constraint */
+.markdown-reading-view,
+.markdown-source-view.mod-cm6 .cm-content {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding-left: max(24px, calc(50vw - var(--content-width) / 2));
+  padding-right: max(24px, calc(50vw - var(--content-width) / 2));
+}
+
+/* Paragraphs */
+.markdown-rendered p,
+.cm-line:not(.HyperMD-codeblock):not(.HyperMD-header) {
+  margin-block-start: var(--paragraph-spacing);
+  margin-block-end: 0;
+  orphans: 3;
+  widows: 3;
+}
+
+/* Emphasis */
+strong, .cm-strong {
+  color: var(--text-bold);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+em, .cm-em {
+  color: var(--text-italic);
+  font-style: italic;
+}
+
+strong em, em strong, .cm-strong.cm-em {
+  color: var(--text-bold);
+  font-style: italic;
+}
+
+s, del, .cm-strikethrough {
+  color: var(--text-strikethrough);
+  text-decoration: line-through;
+}
+
+mark, .cm-highlight {
+  background: var(--text-highlight-bg);
+  border-radius: 2px;
+  padding: 0.05em 0.15em;
+}
+
+::selection {
+  background: var(--text-selection) !important;
+}
+
+/* Superscript / Subscript */
+sup, sub {
+  font-size: 0.75em;
+  line-height: 1;
+}
+
+/* Keyboard kbd */
+kbd {
+  font-family: var(--font-monospace);
+  font-size: 0.85em;
+  padding: 0.1em 0.4em;
+  border: 1px solid var(--border-primary);
+  border-radius: 4px;
+  background: var(--bg-secondary);
+}
+
+/* Block-level embedded content */
+.internal-embed,
+.media-embed {
+  margin: 1em 0;
+}

@@ -1,0 +1,129 @@
+/* ====== Code Blocks & Inline Code ====== */
+
+/* Inline code */
+code, .cm-inline-code {
+  background: var(--bg-secondary);
+  color: var(--text-inline-code);
+  padding: 0.15em 0.45em;
+  border-radius: var(--code-border-radius, 4px);
+  font-family: var(--font-monospace);
+  font-size: var(--code-font-size, 0.88em);
+}
+
+/* Code block container */
+.markdown-rendered pre {
+  position: relative;
+  padding: 0 !important;
+  margin: 1.2em 0 !important;
+  border: 1px solid var(--code-block-border);
+  border-radius: var(--code-border-radius, 8px);
+  background: var(--code-block-bg) !important;
+  overflow: hidden;
+}
+
+.markdown-rendered pre code {
+  display: block;
+  padding: var(--size-4-3, 1em) var(--size-4-4, 1.2em);
+  background: none;
+  color: var(--text-normal);
+  font-size: var(--code-font-size, 0.88em);
+  line-height: var(--code-line-height, 1.65);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Code block header bar (lang label area) */
+.markdown-reading-view pre[class*="language-"]::before {
+  display: block;
+  content: ' ';
+  line-height: 1.8em;
+  background-color: var(--code-block-header-bg);
+  border-top-right-radius: calc(var(--code-border-radius, 8px) * 0.8);
+  border-top-left-radius: calc(var(--code-border-radius, 8px) * 0.8);
+  border-bottom: 1px solid var(--code-block-border);
+}
+
+/* Language label (top-right corner) */
+.markdown-reading-view pre[class*="language-"]::after {
+  content: attr(class);
+  font-size: var(--code-font-size, 0.88em);
+  color: var(--text-muted);
+  position: absolute;
+  top: 3px;
+  right: 8px;
+  font-family: var(--font-ui);
+  pointer-events: none;
+}
+
+/* Remove pseudo-elements when using code-block-scroll toggle */
+body.deepread-code-scroll .markdown-rendered pre code {
+  overflow-x: auto;
+  white-space: pre;
+}
+body:not(.deepread-code-scroll) .markdown-rendered pre code {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ---------- Code Block Line Numbers ---------- */
+
+/* Line numbers in Live Preview */
+body:not(.no-codeblock-line-numbers) .HyperMD-codeblock.cm-line {
+  position: relative;
+  padding-left: 3.2em !important;
+}
+body:not(.no-codeblock-line-numbers) .HyperMD-codeblock:not(.HyperMD-codeblock-begin):not(.HyperMD-codeblock-end)::before {
+  counter-increment: codeblock-line-numbers;
+  content: counter(codeblock-line-numbers);
+  font-size: 0.78em;
+  line-height: 2;
+  text-align: right;
+  width: 2em;
+  color: var(--code-line-num-color);
+  background: var(--code-line-num-bg);
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding-right: 0.6em;
+  border-right: 1px solid var(--code-block-border);
+  pointer-events: none;
+}
+body:not(.no-codeblock-line-numbers) .HyperMD-codeblock-begin {
+  counter-reset: codeblock-line-numbers;
+}
+
+/* Copy code button */
+.copy-code-button {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-primary);
+  color: var(--text-muted);
+  font-size: 0.8em;
+  padding: 2px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s;
+  right: var(--size-4-2, 8px);
+  bottom: var(--size-4-2, 8px);
+  top: unset;
+}
+.copy-code-button:hover {
+  background: var(--border-primary);
+  color: var(--text-normal);
+}
+.copy-code-button.copy-code-button.copy-code-button {
+  background: var(--interactive-normal);
+  top: unset;
+  bottom: 0;
+  padding: 0 var(--size-2-2);
+}
+
+/* ---------- Code syntax highlighting tokens ---------- */
+/*
+  Obsidian code highlighting tokens (CodeMirror 6-based):
+  Colors inherit from theme via CSS variables defined in the vars above.
+  Users can override via --code-token-* variables in Style Settings.
+*/
+
+.syntax-highlighting-colors {
+  /* Reserved for future token color overrides */
+}

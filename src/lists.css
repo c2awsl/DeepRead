@@ -1,0 +1,110 @@
+/* ====== Lists & Task Items ====== */
+
+/* Unordered lists */
+.markdown-rendered ul {
+  padding-inline-start: 1.8em;
+  margin: 0.6em 0;
+}
+
+.markdown-rendered ul li {
+  margin: 0.25em 0;
+  line-height: 1.65;
+}
+
+/* Ordered lists */
+.markdown-rendered ol {
+  padding-inline-start: 2em;
+  margin: 0.6em 0;
+}
+
+.markdown-rendered ol li {
+  margin: 0.25em 0;
+  line-height: 1.65;
+}
+
+/* Nested list bullet styles */
+.markdown-rendered ul ul,
+.markdown-rendered ol ol,
+.markdown-rendered ul ol,
+.markdown-rendered ol ul {
+  margin: 0.2em 0;
+}
+
+/* ---------- Indentation Guides ---------- */
+body.deepread-list-guides .markdown-rendered ul,
+body.deepread-list-guides .markdown-rendered ol {
+  border-left: 1px dashed var(--indentation-guide-color);
+  padding-inline-start: 1.4em;
+  margin-left: 0.4em;
+}
+
+body.deepread-list-guides .markdown-rendered ul li,
+body.deepread-list-guides .markdown-rendered ol li {
+  position: relative;
+}
+
+/* Live Preview indentation guides */
+.cm-indent-guide {
+  border-left: 1px dashed var(--indentation-guide-color);
+}
+.cm-indent-guide-active {
+  border-left-color: var(--indentation-guide-color-active);
+}
+
+/* ---------- Checkboxes / Task Items ---------- */
+
+.task-list-item {
+  list-style: none;
+}
+
+.task-list-item-checkbox {
+  -webkit-appearance: none;
+  appearance: none;
+  width: var(--checkbox-size, 1.1em);
+  height: var(--checkbox-size, 1.1em);
+  border: 2px solid var(--checkbox-color);
+  border-radius: var(--checkbox-border-radius, 4px);
+  background: transparent;
+  margin-right: 0.5em;
+  vertical-align: middle;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+
+.task-list-item-checkbox:hover {
+  background: var(--checkbox-color);
+  opacity: 0.3;
+}
+
+.task-list-item-checkbox:checked {
+  background: var(--checkbox-color);
+  border-color: var(--checkbox-color);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+  background-size: 80%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Alternative checkbox style: rounded */
+body.deepread-round-checkbox .task-list-item-checkbox {
+  border-radius: 50%;
+}
+
+/* Checked task item: muted text */
+.task-list-item-checkbox:checked + .task-list-item-text,
+.task-list-item.is-checked {
+  text-decoration: line-through;
+  color: var(--text-faint);
+}
+
+/* ---------- List item bullet styles ---------- */
+.markdown-rendered ul > li::marker {
+  color: var(--text-accent);
+  font-size: 1.1em;
+}
+
+.markdown-rendered ol > li::marker {
+  color: var(--text-accent);
+  font-weight: 600;
+}

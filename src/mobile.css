@@ -1,0 +1,120 @@
+/* ====== Mobile Responsive ====== */
+
+/* Tablet / large phone */
+@media screen and (max-width: 768px) {
+  :root {
+    --base-font-size: 16px;
+    --content-width: 94vw;
+  }
+
+  .markdown-reading-view,
+  .markdown-source-view.mod-cm6 .cm-content {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .markdown-rendered h1 { font-size: 1.8em; }
+  .markdown-rendered h2 { font-size: 1.4em; }
+  .markdown-rendered h3 { font-size: 1.2em; }
+  .markdown-rendered h4 { font-size: 1em; }
+
+  .markdown-rendered table {
+    font-size: 0.9em;
+  }
+
+  .markdown-rendered td,
+  .markdown-rendered th {
+    padding: 0.4em 0.6em;
+  }
+
+  .view-header-title {
+    font-size: 1em;
+  }
+
+  .nav-folder-title,
+  .nav-file-title {
+    padding: 6px 8px;
+    font-size: 0.9em;
+  }
+}
+
+/* Phone */
+@media screen and (max-width: 480px) {
+  :root {
+    --base-font-size: 15px;
+    --line-height: 1.7;
+    --content-width: 96vw;
+  }
+
+  .markdown-reading-view,
+  .markdown-source-view.mod-cm6 .cm-content {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .markdown-rendered h1 {
+    font-size: 1.5em;
+    padding-left: 0.8em;
+  }
+
+  .markdown-rendered h2 {
+    font-size: 1.25em;
+    padding-left: 0.4em;
+    border-left-width: 3px;
+  }
+
+  .markdown-rendered h3 {
+    font-size: 1.1em;
+  }
+
+  .markdown-rendered blockquote {
+    padding-left: 0.8em;
+    margin: 0.8em 0;
+  }
+
+  .markdown-rendered pre code {
+    padding: 0.6em 0.8em;
+  }
+
+  .callout {
+    padding: 0.5em 0.8em;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  .workspace-ribbon {
+    flex-basis: 36px;
+  }
+
+  .workspace-tab-header {
+    padding: 4px 6px;
+  }
+
+  a.tag, .cm-hashtag {
+    font-size: 0.78em;
+    padding: 0.08em 0.5em;
+  }
+
+  .task-list-item-checkbox {
+    width: 1em;
+    height: 1em;
+  }
+}
+
+/* Landscape phone */
+@media screen and (max-height: 480px) and (orientation: landscape) {
+  .workspace-ribbon {
+    flex-basis: 32px;
+  }
+
+  .view-header {
+    height: 36px;
+  }
+
+  .view-header-title {
+    font-size: 0.95em;
+  }
+}

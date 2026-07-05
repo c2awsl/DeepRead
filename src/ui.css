@@ -1,0 +1,373 @@
+/* ====== UI Elements: Sidebar, Ribbon, Tabs, etc. ====== */
+
+/* ---------- Workspace ---------- */
+.workspace {
+  background: var(--bg-primary);
+}
+
+.workspace-split.mod-root {
+  background: var(--bg-primary);
+}
+
+/* ---------- Sidebar ---------- */
+.workspace-ribbon {
+  background: var(--ribbon-bg);
+  border-right: 1px solid var(--border-primary);
+}
+
+.workspace-ribbon .sidebar-action {
+  color: var(--text-muted);
+}
+
+.workspace-ribbon .sidebar-action:hover {
+  color: var(--text-accent);
+}
+
+.sidebar {
+  background: var(--sidebar-bg);
+}
+
+.workspace-tab-header-container {
+  background: var(--tab-container-bg);
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.workspace-tab-header {
+  color: var(--text-muted);
+  background: transparent;
+  transition: color 0.15s, background 0.15s;
+}
+
+.workspace-tab-header:hover {
+  color: var(--text-normal);
+  background: var(--sidebar-hover-bg);
+}
+
+.workspace-tab-header.is-active {
+  color: var(--text-accent);
+  background: var(--sidebar-active-bg);
+}
+
+/* ---------- File Explorer ---------- */
+.nav-files-container {
+  background: var(--sidebar-bg);
+}
+
+.nav-folder-title,
+.nav-file-title {
+  color: var(--text-normal);
+  border-radius: 4px;
+  padding: 4px 8px;
+  margin: 1px 4px;
+  transition: background 0.1s;
+}
+
+.nav-folder-title:hover,
+.nav-file-title:hover {
+  background: var(--sidebar-hover-bg);
+}
+
+.nav-file-title.is-active {
+  background: var(--sidebar-active-bg);
+  color: var(--text-accent);
+  font-weight: 600;
+  border-left: 3px solid var(--text-accent);
+}
+
+.nav-file-tag {
+  color: var(--text-muted);
+  font-size: 0.8em;
+}
+
+/* ---------- Search ---------- */
+.search-result-container {
+  background: var(--sidebar-bg);
+}
+
+.search-result-file-title {
+  color: var(--text-normal);
+  font-weight: 600;
+}
+
+.search-result-file-matches {
+  background: var(--bg-secondary);
+  border-radius: 4px;
+}
+
+.search-result-file-match {
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-secondary);
+}
+
+.search-result-file-match:not(:last-child) {
+  border-bottom: 1px solid var(--border-secondary);
+}
+
+/* ---------- Backlinks ---------- */
+.backlink-pane {
+  background: var(--sidebar-bg);
+}
+
+.search-result-container .tree-item-self.is-clickable:hover {
+  background: var(--sidebar-hover-bg);
+}
+
+/* ---------- Tab Bar ---------- */
+.workspace-tab-header-inner {
+  gap: 6px;
+}
+
+.workspace-tab-header-inner-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.workspace-tab-header.is-active .workspace-tab-header-inner-icon svg {
+  color: var(--text-accent);
+}
+
+/* Tab close button */
+.workspace-tab-header .workspace-tab-header-close-icon {
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.workspace-tab-header:hover .workspace-tab-header-close-icon {
+  opacity: 0.6;
+}
+
+.workspace-tab-header .workspace-tab-header-close-icon:hover {
+  opacity: 1;
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar {
+  width: var(--scrollbar-width, 8px);
+  height: var(--scrollbar-width, 8px);
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-bg);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+  transition: background 0.15s;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* Thin scrollbar option */
+body.deepread-thin-scrollbar ::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+body.deepread-thin-scrollbar ::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+}
+
+/* ---------- Status Bar ---------- */
+.status-bar {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-primary);
+  color: var(--text-muted);
+  font-size: 0.85em;
+  padding: 4px 12px;
+}
+
+/* ---------- Prompt / Command Palette ---------- */
+.prompt {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-primary);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+}
+
+.prompt .prompt-input {
+  background: var(--bg-secondary);
+  border: none;
+  border-bottom: 1px solid var(--border-primary);
+  font-family: var(--font-default);
+}
+
+.prompt .suggestion-item {
+  color: var(--text-normal);
+  border-radius: 4px;
+  transition: background 0.1s;
+}
+
+.prompt .suggestion-item.is-selected {
+  background: var(--sidebar-active-bg);
+  color: var(--text-accent);
+}
+
+/* ---------- Settings ---------- */
+.vertical-tab-header {
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border-primary);
+}
+
+.vertical-tab-nav-item {
+  color: var(--text-normal);
+  border-radius: 4px;
+  transition: background 0.1s;
+}
+
+.vertical-tab-nav-item:hover {
+  background: var(--sidebar-hover-bg);
+}
+
+.vertical-tab-nav-item.is-active {
+  background: var(--sidebar-active-bg);
+  color: var(--text-accent);
+}
+
+/* ---------- Notice ---------- */
+.notice-container {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-primary);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+}
+
+/* ---------- Graph View ---------- */
+.graph-view.color-fill {
+  color: var(--text-muted);
+}
+
+.graph-view.color-circle {
+  color: var(--text-accent);
+}
+
+.graph-view.color-line {
+  color: var(--border-primary);
+}
+
+.graph-view.color-text {
+  color: var(--text-normal);
+}
+
+.graph-view.color-fill-highlight {
+  color: var(--text-accent);
+}
+
+.graph-view.color-line-highlight {
+  color: var(--text-accent);
+}
+
+/* ---------- Canvas ---------- */
+.canvas-wrapper {
+  background: var(--canvas-bg-color);
+}
+
+.canvas-control-item {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+  border-radius: 6px;
+  color: var(--text-muted);
+  transition: all 0.15s;
+}
+
+.canvas-control-item:hover {
+  background: var(--sidebar-active-bg);
+  color: var(--text-normal);
+}
+
+.canvas-node-container {
+  border: 1px solid var(--border-primary);
+  border-radius: 8px;
+  background: var(--bg-primary);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.canvas-node.is-focused .canvas-node-container {
+  border-color: var(--text-accent);
+  box-shadow: 0 0 0 2px var(--text-accent);
+}
+
+.canvas-dot-pattern {
+  opacity: 0.3;
+}
+
+/* ---------- Properties (Metadata) ---------- */
+.metadata-container {
+  background: var(--metadata-bg);
+  border: 1px solid var(--metadata-border);
+  border-radius: 8px;
+  padding: 0.6em 1em;
+  margin-bottom: 1em;
+}
+
+.metadata-property {
+  border-bottom: 1px solid var(--metadata-border);
+  padding: 0.3em 0;
+}
+
+.metadata-property:last-child {
+  border-bottom: none;
+}
+
+.metadata-property-key {
+  font-family: var(--font-heading);
+  font-size: 0.85em;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.metadata-property-value {
+  color: var(--text-normal);
+}
+
+/* ---------- Outline ---------- */
+.outline {
+  padding: 0.4em 0;
+}
+
+.outline .tree-item-self {
+  border-radius: 4px;
+  padding: 2px 8px;
+  transition: background 0.1s;
+}
+
+.outline .tree-item-self:hover {
+  background: var(--sidebar-hover-bg);
+}
+
+.outline .tree-item-self.is-active {
+  background: var(--sidebar-active-bg);
+  color: var(--text-accent);
+}
+
+/* ---------- Bookmarks ---------- */
+.bookmark-item {
+  border-radius: 4px;
+  padding: 2px 8px;
+  transition: background 0.1s;
+}
+
+.bookmark-item:hover {
+  background: var(--sidebar-hover-bg);
+}
+
+/* ---------- Vault name / Title bar ---------- */
+.view-header {
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.view-header-title {
+  font-size: 1.2em;
+  font-weight: 700;
+  color: var(--text-accent);
+  letter-spacing: 0.02em;
+  background: transparent !important;
+}
+
+.view-header-title-container::after {
+  display: none;
+}
